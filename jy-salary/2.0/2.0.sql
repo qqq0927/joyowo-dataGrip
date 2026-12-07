@@ -111,3 +111,38 @@ FROM `jy-salary`.salary_incr_field f
                    ON t.id = r.salary_incr_template_id
 WHERE f.field_code = 'three_ins_zero_explain'
 ORDER BY t.id, f.id;
+
+SELECT id,
+       pay_company_id,
+       pay_company,
+       HEX(pay_company) AS company_name_hex,
+       type,
+       delete_flag,
+       last_payment_month
+FROM `jy-salary`.salary_service_info
+WHERE pay_company = '杭州凡声科技有限公司';
+
+SELECT * from salary_payroll_detail where import_batch = 1576991404886491172;
+select * from salary_payroll_detail where person_info_id is null;
+
+
+SELECT `pay_company_id`       as payCompanyId,
+       `pay_company`          as payCompany,
+       `type`                 as type,
+       `tax_declaration_area` as taxDeclarationArea
+FROM `salary_service_info`
+WHERE pay_company LIKE CONCAT('%', '杭州凡声科技有限公司', '%')
+  AND type IN (0, 1, 3)
+  AND delete_flag = FALSE
+
+
+SELECT id,
+       emp_cont_type_id,
+       emp_cont_type,
+       resident_str,
+       pay_type_str,
+       status,
+       delete_flag,
+       HEX(emp_cont_type) AS name_hex
+FROM `jy-salary`.salary_emp_cont_type
+WHERE emp_cont_type LIKE '%全日制劳动合同%';
